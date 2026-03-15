@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV – Sylvia Alejandra Bahamondes Pardo</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap');
+
+  :root {
+    --ink: #1a1a1a;
+    --accent: #2c4a6e;
+    --light: #f5f2ee;
+    --rule: #c8bfb0;
+    --muted: #7a7060;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #e8e4de;
+    font-family: 'Source Sans 3', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
+    min-height: 100vh;
+  }
+
+  .controls {
+    background: white;
+    border-radius: 12px;
+    padding: 16px 24px;
+    margin-bottom: 24px;
+    width: 100%;
+    max-width: 860px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.12);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+  }
+  .controls label { font-size: 11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:4px; }
+  .controls input { border:1.5px solid #d4cfc8; border-radius:6px; padding:8px 12px; font-size:14px; width:260px; outline:none; }
+  .controls input:focus { border-color:var(--accent); }
+  .controls button { background:var(--accent); color:white; border:none; border-radius:6px; padding:9px 18px; cursor:pointer; font-size:14px; font-family:inherit; }
+  .print-btn { background:#5a7a4a !important; margin-left:auto; }
+
+  .page {
+    background: var(--light);
+    width: 100%;
+    max-width: 860px;
+    box-shadow: 0 4px 32px rgba(0,0,0,.18);
+    display: grid;
+    grid-template-columns: 250px 1fr;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: var(--accent);
+    color: white;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .name-side {
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,.25);
+    padding-bottom: 20px;
+  }
+  .name-side h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .name-side p {
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    opacity: .7;
+  }
+
+  .qr-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  #qrcode { background:white; padding:7px; border-radius:6px; }
+  #qrcode canvas, #qrcode img { display:block; }
+  .qr-label { font-size:10px; letter-spacing:.1em; text-transform:uppercase; opacity:.65; text-align:center; }
+  .qr-placeholder {
+    width:100px; height:100px;
+    border:2px dashed rgba(255,255,255,.35);
+    border-radius:6px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; text-align:center;
+    color:rgba(255,255,255,.5); line-height:1.4; padding:8px;
+  }
+
+  .s-section h3 {
+    font-family:'Playfair Display',serif;
+    font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+    opacity:.75; border-bottom:1px solid rgba(255,255,255,.25);
+    padding-bottom:5px; margin-bottom:12px;
+  }
+
+  .contact-item { font-size:13px; margin-bottom:9px; opacity:.9; line-height:1.4; }
+  .contact-item span { display:block; font-size:10px; letter-spacing:.07em; text-transform:uppercase; opacity:.6; margin-bottom:1px; }
+
+  .skill-tag {
+    display:inline-block;
+    background:rgba(255,255,255,.15);
+    border-radius:4px;
+    padding:4px 9px;
+    font-size:12px;
+    margin:0 4px 6px 0;
+  }
+
+  /* MAIN */
+  .main { padding: 40px 36px; display:flex; flex-direction:column; gap:24px; }
+
+  .name-block {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 16px;
+  }
+  .name-block h1 {
+    font-family:'Playfair Display',serif;
+    font-size:34px; font-weight:700;
+    color:var(--accent); letter-spacing:-.5px;
+    line-height:1.2; margin-bottom:4px;
+  }
+  .name-block p { font-size:14px; color:var(--muted); letter-spacing:.06em; }
+
+  .m-section h2 {
+    font-family:'Playfair Display',serif;
+    font-size:13px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--accent);
+    border-bottom:1.5px solid var(--accent);
+    padding-bottom:4px; margin-bottom:14px;
+  }
+
+  .entry { display:grid; grid-template-columns:100px 1fr; gap:0 14px; margin-bottom:14px; }
+  .entry-date {
+    font-size:11px; color:var(--muted); letter-spacing:.05em;
+    text-align:right; border-right:2px solid var(--rule);
+    padding-right:12px; padding-top:2px; line-height:1.5;
+  }
+  .entry-title { font-weight:600; font-size:14px; color:var(--ink); margin-bottom:2px; }
+  .entry-sub { font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .entry-desc { font-size:12.5px; color:#444; line-height:1.5; }
+
+  @media print {
+    body { background:white; padding:0; }
+    .controls { display:none; }
+    .page { box-shadow:none; max-width:100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <div>
+    <label>URL del QR (LinkedIn, correo, etc.)</label>
+    <input type="text" id="qrInput" placeholder="https://linkedin.com/in/tu-perfil" />
+  </div>
+  <button onclick="generateQR()">Generar QR</button>
+  <button class="print-btn" onclick="window.print()">🖨 Imprimir / Guardar PDF</button>
+</div>
+
+<div class="page">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="name-side">
+      <h1>Sylvia Alejandra<br>Bahamondes Pardo</h1>
+      <p>Periodista · Administración</p>
+    </div>
+
+    <div class="qr-section">
+      <div id="qrcode"><div class="qr-placeholder">Ingresa URL y genera tu QR</div></div>
+      <span class="qr-label">Escanea para más información</span>
+    </div>
+
+    <div class="s-section">
+      <h3>Contacto</h3>
+      <div class="contact-item"><span>Teléfono</span>+56 9 83 08 1639</div>
+      <div class="contact-item"><span>Email</span>alejandra.bahamondespardomail.com</div>
+      <div class="contact-item"><span>Dirección</span>San Juan 7055, Cerrillos, Santiago</div>
+      <div class="contact-item"><span>RUT</span>11.836.874-6</div>
+    </div>
+
+    <div class="s-section">
+      <h3>Conocimientos</h3>
+      <span class="skill-tag">Remuneraciones Nubox</span>
+      <span class="skill-tag">Word</span>
+      <span class="skill-tag">Excel</span>
+      <span class="skill-tag">PowerPoint</span>
+      <span class="skill-tag">Recursos Humanos</span>
+      <span class="skill-tag">Administración</span>
+      <span class="skill-tag">Leyes Sociales</span>
+    </div>
+
+    <div class="s-section">
+      <h3>Datos</h3>
+      <div class="contact-item"><span>Fecha de nacimiento</span>31 de marzo de 1971</div>
+    </div>
+
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <div class="name-block">
+      <h1>Sylvia Alejandra<br>Bahamondes Pardo</h1>
+      <p>Periodista · Comunicaciones · Administración · RRHH</p>
+    </div>
+
+    <!-- Educación -->
+    <div class="m-section">
+      <h2>Educación</h2>
+
+      <div class="entry">
+        <div class="entry-date">1990 – 1995</div>
+        <div>
+          <div class="entry-title">Periodismo y Comunicación Social</div>
+          <div class="entry-sub">Universidad ARCIS</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-date">1998</div>
+        <div>
+          <div class="entry-title">Computación Aplicada</div>
+          <div class="entry-sub">Instituto Americano de Cultura</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experiencia -->
+    <div class="m-section">
+      <h2>Experiencia Laboral</h2>
+
+      <div class="entry">
+        <div class="entry-date">2020 – 2022</div>
+        <div>
+          <div class="entry-title">Asistente de Comandancia</div>
+          <div class="entry-sub">Cuerpo de Bomberos Conchalí Huechuraba</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-date">2017 – 2020</div>
+        <div>
+          <div class="entry-title">Asistente Contable</div>
+          <div class="entry-sub">Cuerpo de Bomberos Conchalí Huechuraba</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-date">2013 – 2017</div>
+        <div>
+          <div class="entry-title">Encargada de Remuneraciones, Leyes Sociales y Finiquitos</div>
+          <div class="entry-sub">Holding Empresas Negrete (Miskal y Cía Ltda., Asesorías AGR, Danher Corp Group)</div>
+          <div class="entry-desc">Supervisora ago. 2013 – may. 2015 · Encargada de Remuneraciones jun. 2015 en adelante</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-date">2011 – 2012</div>
+        <div>
+          <div class="entry-title">Monitoreo de Cámaras</div>
+          <div class="entry-sub">Sekron, Empresa de Seguridad</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-date">2008 – 2010</div>
+        <div>
+          <div class="entry-title">Periodista y Asistente de Prensa</div>
+          <div class="entry-sub">Ilustre Municipalidad de Cerro Navia – Dirección de Comunicaciones</div>
+          <div class="entry-desc">Departamento de Relaciones Públicas, dic. 2008 – jul. 2010</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-date">2003 – 2006</div>
+        <div>
+          <div class="entry-title">Asesora de Imagen</div>
+          <div class="entry-sub">Trabajo independiente – Personalidades políticas de Chile</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-date">1996 – 1998</div>
+        <div>
+          <div class="entry-title">Secretaria de Gerencia</div>
+          <div class="entry-sub">Constructora Transco Ltda.</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-date">1996</div>
+        <div>
+          <div class="entry-title">Secretaria Director de Obra</div>
+          <div class="entry-sub">Torres Nuevo Santiago</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-date">1994 – 1995</div>
+        <div>
+          <div class="entry-title">Secretaria – Depto. de Repuestos</div>
+          <div class="entry-sub">Nissan Marubeni</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function generateQR() {
+  const url = document.getElementById('qrInput').value.trim();
+  if (!url) return;
+  const container = document.getElementById('qrcode');
+  container.innerHTML = '';
+  new QRCode(container, {
+    text: url,
+    width: 100,
+    height: 100,
+    colorDark: '#2c4a6e',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+}
+document.getElementById('qrInput').addEventListener('keydown', e => { if(e.key==='Enter') generateQR(); });
+</script>
+</body>
+</html>
